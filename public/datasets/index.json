@@ -1,0 +1,464 @@
+{
+  "generatedBy": "scripts/build-library.mjs",
+  "featureNames": [
+    "logRows",
+    "nFeatures",
+    "categoricalRatio",
+    "missingRate",
+    "duplicateRate",
+    "logTargetCard",
+    "maxClassShare"
+  ],
+  "normalization": {
+    "mean": [
+      2.9100234388605934,
+      8.833333333333334,
+      0.1581196581196581,
+      0.028280615138167334,
+      0.07361094002849548,
+      0.5299252985275313,
+      0.48670455157142456
+    ],
+    "std": [
+      0.47738059622094425,
+      3.131382371342656,
+      0.23797702209104027,
+      0.02166390925539378,
+      0.05642178600732087,
+      0.2126470603222041,
+      0.11087650853024124
+    ]
+  },
+  "datasets": [
+    {
+      "id": "wine-white",
+      "name": "Wine Quality (white)",
+      "file": "wine-quality-white.csv",
+      "source": "UCI ML Repository",
+      "target": "quality",
+      "rows": 4898,
+      "columns": 12,
+      "features": {
+        "logRows": 3.6900187807886953,
+        "nFeatures": 11,
+        "categoricalRatio": 0,
+        "missingRate": 0.010208248264597795,
+        "duplicateRate": 0.15128623928133933,
+        "logTargetCard": 0.8450980400142568,
+        "maxClassShare": 0.44875459371171905
+      },
+      "fingerprint": [
+        1.6339066734231056,
+        0.691920184036054,
+        -0.6644324596143909,
+        -0.834215406855527,
+        1.3766898347167755,
+        1.4821401293259067,
+        -0.34227230242693624
+      ],
+      "results": [
+        {
+          "name": "K-nearest neighbors (k=5)",
+          "accuracy": 52.41760885253789
+        },
+        {
+          "name": "Random forest",
+          "accuracy": 51.67187875872023
+        },
+        {
+          "name": "Decision tree",
+          "accuracy": 51.022371902814534
+        },
+        {
+          "name": "Linear SVM",
+          "accuracy": 50.036083714216986
+        },
+        {
+          "name": "K-nearest neighbors (k=3)",
+          "accuracy": 49.89174885734905
+        },
+        {
+          "name": "Logistic regression",
+          "accuracy": 49.21818619196536
+        },
+        {
+          "name": "Majority baseline",
+          "accuracy": 45.03247534279529
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "accuracy": 44.55135915323551
+        },
+        {
+          "name": "AdaBoost (stumps)",
+          "accuracy": 38.681741640606205
+        },
+        {
+          "name": "Nearest centroid",
+          "accuracy": 27.471734423863364
+        }
+      ],
+      "bestModel": {
+        "name": "K-nearest neighbors (k=5)",
+        "accuracy": 52.41760885253789
+      }
+    },
+    {
+      "id": "wine-red",
+      "name": "Wine Quality (red)",
+      "file": "wine-quality-red.csv",
+      "source": "UCI ML Repository",
+      "target": "quality",
+      "rows": 1599,
+      "columns": 12,
+      "features": {
+        "logRows": 3.2038484637462346,
+        "nFeatures": 11,
+        "categoricalRatio": 0,
+        "missingRate": 0.01302897644361059,
+        "duplicateRate": 0.11507191994996874,
+        "logTargetCard": 0.7781512503836436,
+        "maxClassShare": 0.425891181988743
+      },
+      "fingerprint": [
+        0.6154942769178896,
+        0.691920184036054,
+        -0.6644324596143909,
+        -0.7040113820066644,
+        0.7348399059202697,
+        1.1673142881918934,
+        -0.548478396269981
+      ],
+      "results": [
+        {
+          "name": "Decision tree",
+          "accuracy": 56.53710247349824
+        },
+        {
+          "name": "Logistic regression",
+          "accuracy": 56.25441696113074
+        },
+        {
+          "name": "K-nearest neighbors (k=5)",
+          "accuracy": 55.75971731448763
+        },
+        {
+          "name": "Linear SVM",
+          "accuracy": 54.77031802120141
+        },
+        {
+          "name": "Random forest",
+          "accuracy": 54.487632508833926
+        },
+        {
+          "name": "K-nearest neighbors (k=3)",
+          "accuracy": 54.13427561837456
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "accuracy": 53.49823321554771
+        },
+        {
+          "name": "AdaBoost (stumps)",
+          "accuracy": 48.0565371024735
+        },
+        {
+          "name": "Majority baseline",
+          "accuracy": 42.75618374558304
+        },
+        {
+          "name": "Nearest centroid",
+          "accuracy": 34.55830388692579
+        }
+      ],
+      "bestModel": {
+        "name": "Decision tree",
+        "accuracy": 56.53710247349824
+      }
+    },
+    {
+      "id": "titanic",
+      "name": "Titanic passengers",
+      "file": "titanic.csv",
+      "source": "Seaborn (original Titanic data)",
+      "target": "survived",
+      "rows": 891,
+      "columns": 14,
+      "features": {
+        "logRows": 2.949877704036875,
+        "nFeatures": 13,
+        "categoricalRatio": 0.6153846153846154,
+        "missingRate": 0.06966490299823633,
+        "duplicateRate": 0.12008978675645342,
+        "logTargetCard": 0.3010299956639812,
+        "maxClassShare": 0.6161616161616161
+      },
+      "fingerprint": [
+        0.08348530604674144,
+        1.3306157385308734,
+        1.921466842668644,
+        1.9102871680357192,
+        0.8237748220506027,
+        -1.0764094387983856,
+        1.1675788343829616
+      ],
+      "results": [
+        {
+          "name": "K-nearest neighbors (k=5)",
+          "accuracy": 79.97448979591837
+        },
+        {
+          "name": "Linear SVM",
+          "accuracy": 79.97448979591837
+        },
+        {
+          "name": "AdaBoost (stumps)",
+          "accuracy": 79.59183673469387
+        },
+        {
+          "name": "Decision tree",
+          "accuracy": 79.46428571428571
+        },
+        {
+          "name": "Logistic regression",
+          "accuracy": 79.33673469387756
+        },
+        {
+          "name": "Random forest",
+          "accuracy": 78.4438775510204
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "accuracy": 76.91326530612244
+        },
+        {
+          "name": "K-nearest neighbors (k=3)",
+          "accuracy": 76.78571428571429
+        },
+        {
+          "name": "Nearest centroid",
+          "accuracy": 76.4030612244898
+        },
+        {
+          "name": "Majority baseline",
+          "accuracy": 58.80102040816326
+        }
+      ],
+      "bestModel": {
+        "name": "K-nearest neighbors (k=5)",
+        "accuracy": 79.97448979591837
+      }
+    },
+    {
+      "id": "penguins",
+      "name": "Palmer Penguins",
+      "file": "penguins.csv",
+      "source": "Seaborn (Palmer Station LTER)",
+      "target": "species",
+      "rows": 352,
+      "columns": 7,
+      "features": {
+        "logRows": 2.546542663478131,
+        "nFeatures": 6,
+        "categoricalRatio": 0.3333333333333333,
+        "missingRate": 0.008116883116883116,
+        "duplicateRate": 0.022727272727272728,
+        "logTargetCard": 0.47712125471966244,
+        "maxClassShare": 0.4460227272727273
+      },
+      "fingerprint": [
+        -0.7614066810839413,
+        -0.9048187022009943,
+        0.7362629957889196,
+        -0.9307522379075671,
+        -0.9018443211744568,
+        -0.24831776996051533,
+        -0.36691112335667947
+      ],
+      "results": [
+        {
+          "name": "K-nearest neighbors (k=3)",
+          "accuracy": 99.4186046511628
+        },
+        {
+          "name": "K-nearest neighbors (k=5)",
+          "accuracy": 99.4186046511628
+        },
+        {
+          "name": "Logistic regression",
+          "accuracy": 98.83720930232558
+        },
+        {
+          "name": "Linear SVM",
+          "accuracy": 98.83720930232558
+        },
+        {
+          "name": "AdaBoost (stumps)",
+          "accuracy": 97.38372093023256
+        },
+        {
+          "name": "Nearest centroid",
+          "accuracy": 96.22093023255815
+        },
+        {
+          "name": "Decision tree",
+          "accuracy": 95.34883720930233
+        },
+        {
+          "name": "Random forest",
+          "accuracy": 90.11627906976744
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "accuracy": 84.01162790697676
+        },
+        {
+          "name": "Majority baseline",
+          "accuracy": 44.18604651162791
+        }
+      ],
+      "bestModel": {
+        "name": "K-nearest neighbors (k=3)",
+        "accuracy": 99.4186046511628
+      }
+    },
+    {
+      "id": "iris",
+      "name": "Iris flowers",
+      "file": "iris.csv",
+      "source": "UCI ML Repository (Fisher)",
+      "target": "species",
+      "rows": 150,
+      "columns": 5,
+      "features": {
+        "logRows": 2.1760912590556813,
+        "nFeatures": 4,
+        "categoricalRatio": 0,
+        "missingRate": 0.04,
+        "duplicateRate": 0.013333333333333334,
+        "logTargetCard": 0.47712125471966244,
+        "maxClassShare": 0.3333333333333333
+      },
+      "fingerprint": [
+        -1.537415189504747,
+        -1.5435142566958135,
+        -0.6644324596143909,
+        0.5409635317279973,
+        -1.0683392171836066,
+        -0.24831776996051533,
+        -1.3832616148465724
+      ],
+      "results": [
+        {
+          "name": "Logistic regression",
+          "accuracy": 94.5945945945946
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "accuracy": 93.91891891891892
+        },
+        {
+          "name": "Decision tree",
+          "accuracy": 93.91891891891892
+        },
+        {
+          "name": "Linear SVM",
+          "accuracy": 91.8918918918919
+        },
+        {
+          "name": "K-nearest neighbors (k=5)",
+          "accuracy": 91.21621621621621
+        },
+        {
+          "name": "K-nearest neighbors (k=3)",
+          "accuracy": 89.1891891891892
+        },
+        {
+          "name": "Nearest centroid",
+          "accuracy": 83.78378378378379
+        },
+        {
+          "name": "Majority baseline",
+          "accuracy": 33.108108108108105
+        }
+      ],
+      "bestModel": {
+        "name": "Logistic regression",
+        "accuracy": 94.5945945945946
+      }
+    },
+    {
+      "id": "pima",
+      "name": "Pima diabetes",
+      "file": "pima-diabetes.csv",
+      "source": "UCI ML Repository (NIDDK)",
+      "target": "diabetes",
+      "rows": 783,
+      "columns": 9,
+      "features": {
+        "logRows": 2.8937617620579434,
+        "nFeatures": 8,
+        "categoricalRatio": 0,
+        "missingRate": 0.028664680005676173,
+        "duplicateRate": 0.019157088122605363,
+        "logTargetCard": 0.3010299956639812,
+        "maxClassShare": 0.6500638569604087
+      },
+      "fingerprint": [
+        -0.03406438579904843,
+        -0.2661231477061749,
+        -0.6644324596143909,
+        0.017728327006041916,
+        -0.9651210243295844,
+        -1.0764094387983856,
+        1.4733446025172083
+      ],
+      "results": [
+        {
+          "name": "Logistic regression",
+          "accuracy": 77.34375
+        },
+        {
+          "name": "Linear SVM",
+          "accuracy": 76.82291666666666
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "accuracy": 74.609375
+        },
+        {
+          "name": "AdaBoost (stumps)",
+          "accuracy": 73.56770833333334
+        },
+        {
+          "name": "K-nearest neighbors (k=5)",
+          "accuracy": 73.30729166666666
+        },
+        {
+          "name": "Nearest centroid",
+          "accuracy": 72.13541666666666
+        },
+        {
+          "name": "Random forest",
+          "accuracy": 71.09375
+        },
+        {
+          "name": "K-nearest neighbors (k=3)",
+          "accuracy": 70.96354166666666
+        },
+        {
+          "name": "Decision tree",
+          "accuracy": 69.921875
+        },
+        {
+          "name": "Majority baseline",
+          "accuracy": 65.10416666666666
+        }
+      ],
+      "bestModel": {
+        "name": "Logistic regression",
+        "accuracy": 77.34375
+      }
+    }
+  ]
+}

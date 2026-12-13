@@ -1,53 +1,63 @@
-# AI Dataset Intelligence
+<img src="assets/icon.svg" width="64" height="64" alt="">
 
-Frontend for an AI-based intelligent dataset enhancement and benchmarking framework.
+# Plain Data
 
-This project is a React + Vite demo dashboard for profiling datasets, evaluating quality, recommending features, simulating enhancement, benchmarking models, comparing efficiency, and generating analysis reports.
+A small, working dataset-checkup MVP: upload a CSV, see what's wrong with
+it, prepare a clean copy, and compare simple baseline models — all in the
+browser. No account, no uploads to a server; the file never leaves the page.
 
-## Run locally
+## What it does
+
+1. **Upload** — drag and drop a CSV onto the upload panel, or drag one of
+   the six bundled library dataset cards straight onto the upload box
+   (clicking a card loads it too). The white-wine sample is the UCI Wine
+   Quality dataset (4,898 rows × 12 cols, target `quality`). The source
+   file has 937 duplicate rows and no missing cells; 600 cells were
+   blanked in a few numeric columns for the demo, leaving 741 duplicate
+   rows and 600 missing cells to clean. A "System design" page in the app
+   explains the architecture.
+2. **Inspect** — real profile of the file: row/column counts, per-column
+   type, missing cells, duplicate rows and distinct values. Pick the
+   outcome (target) column to predict.
+3. **Prepare** — works on a copy: exact duplicate rows are dropped, missing
+   values are filled with the column median (numeric) or most common value
+   (category). The original file is never overwritten.
+4. **Benchmark** — ten baselines (majority, nearest centroid, Gaussian
+   Naive Bayes, kNN k=3/k=5, logistic regression, linear SVM, decision
+   tree, random forest, AdaBoost) scored with stratified 5-fold
+   cross-validation (accuracy + compute time). Step 4 also recommends a
+   model order by matching your dataset fingerprint against the bundled
+   library (`scripts/build-library.mjs` → `public/datasets/index.json`);
+   the cross-validation winner still makes the final pick. Distance and
+   linear models use features standardised inside each training fold.
+   Export the scores when done.
+
+## Limits (by design, for this MVP)
+
+- CSV only, up to 15 MB, at least 12 rows; each target class needs at least
+  2 rows. Categories are encoded as indices (trees therefore treat them
+  as ordered), and imputation is fitted on the full dataset before
+  cross-validation, so treat tiny score gaps as noise.
+- No outlier/leakage detection and no hyperparameter tuning. Treat
+  scores as an early signal, not a verdict.
+- Everything runs locally in the browser (parsing via PapaParse). Large
+  files will take longer in the cleaning/benchmark steps.
+
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev     # local dev server
+npm run build   # production build (served from /major-project/ on GitHub Pages)
+npm run lint    # oxlint
 ```
 
-Production checks:
+UI components come from Stepwise UI (`components/stepwise/`), with Tailwind
+v4 for styling.
 
-```bash
-npm run lint
-npm run build
-```
+## Stack
 
-## Mock data and backend integration
-
-The interface currently uses realistic demonstration values. Mock data is centralized in `src/mockData.js`, while replaceable service functions live in `src/services.js`.
-
-Connect those service functions to a FastAPI or Flask backend when the API is ready. The frontend can read a backend URL from `VITE_API_BASE_URL`.
-
-## Publish to GitHub
-
-Create an empty repository on GitHub, then run these commands from the project folder:
-
-```bash
-git init
-git add .
-git commit -m "Build AI dataset intelligence dashboard"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-## Deploy to GitHub Pages
-
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`. After pushing to `main`:
-
-1. Open the repository on GitHub.
-2. Go to **Settings -> Pages**.
-3. Set the source to **GitHub Actions**.
-4. Wait for the workflow to finish under the **Actions** tab.
-
-The app will be available at `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`.
-
-## Deployment note
-
-PDF/HTML report generation, model execution, sustainability measurement, and dataset processing are currently mocked and clearly labeled in the UI. Replace the functions in `src/services.js` with API calls to enable the real workflow.
+- React + Vite
+- Stepwise UI (button, file uploader, chip, progress, select)
+- PapaParse for CSV · lucide-react icons · motion/lisse for the Stepwise
+  button internals
